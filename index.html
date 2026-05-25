@@ -2,510 +2,539 @@
 <html lang="sv">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Färgverket Måleri</title>
 
   <style>
     :root{
-      --cream:#f3eee2;
-      --cream2:#fbf8f0;
-      --ink:#0d2135;
-      --gold:#d7a33a;
-      --line:#e3dac8;
+      --bg:#f7f1e6;
+      --bg2:#fbf8f1;
+      --blue:#0d2238;
+      --gold:#d6a12f;
+      --line:#e3dac9;
+      --text:#102236;
     }
 
-    *{
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
-    }
+    *{margin:0;padding:0;box-sizing:border-box}
 
     body{
-      font-family:Arial, sans-serif;
-      background:var(--cream2);
-      color:var(--ink);
-      line-height:1.6;
+      font-family: Arial, Helvetica, sans-serif;
+      background:var(--bg2);
+      color:var(--text);
+      line-height:1.5;
     }
 
-    img{
-      max-width:100%;
-      display:block;
-    }
+    a{text-decoration:none;color:inherit}
+    img{display:block;max-width:100%}
 
-    a{
-      text-decoration:none;
-      color:inherit;
-    }
-
-    /* NAVBAR */
-
-    .topbar{
-      background:rgba(251,248,240,.96);
+    header{
+      height:92px;
+      background:var(--bg);
+      display:flex;
+      align-items:center;
       border-bottom:1px solid var(--line);
-      position:sticky;
-      top:0;
-      z-index:100;
     }
 
     .nav{
-      max-width:1200px;
+      width:100%;
+      max-width:1220px;
       margin:auto;
-      padding:16px 24px;
+      padding:0 28px;
       display:flex;
-      justify-content:space-between;
       align-items:center;
+      justify-content:space-between;
+    }
+
+    .logo-box{
+      background:var(--bg);
+      padding:8px 12px;
     }
 
     .logo{
-      width:160px;
+      width:170px;
+      mix-blend-mode:multiply;
     }
 
     .menu{
       display:flex;
-      gap:30px;
-      font-weight:bold;
+      gap:42px;
+      font-weight:700;
+      font-size:14px;
+      text-transform:uppercase;
+    }
+
+    .menu a:first-child{
+      border-bottom:2px solid var(--gold);
+      padding-bottom:8px;
+    }
+
+    .right{
+      display:flex;
+      align-items:center;
+      gap:24px;
+      font-weight:700;
+    }
+
+    .btn{
+      background:var(--gold);
+      color:white;
+      padding:14px 26px;
+      border-radius:3px;
+      font-weight:700;
       text-transform:uppercase;
       font-size:14px;
+      display:inline-block;
     }
 
-    .phone{
-      font-weight:bold;
+    .btn-outline{
+      background:transparent;
+      color:var(--blue);
+      border:1px solid var(--blue);
     }
-
-    /* HERO */
 
     .hero{
-      min-height:600px;
+      min-height:430px;
       background:
-      linear-gradient(
-      90deg,
-      rgba(243,238,226,.95) 0%,
-      rgba(243,238,226,.82) 35%,
-      rgba(243,238,226,.1) 100%
-      ),
-      url('bil.jpg');
-
+        linear-gradient(90deg,
+        var(--bg2) 0%,
+        rgba(251,248,241,.96) 22%,
+        rgba(251,248,241,.82) 34%,
+        rgba(251,248,241,.38) 47%,
+        rgba(251,248,241,0) 63%
+        ),
+        url("bil.jpg");
       background-size:cover;
-      background-position:center;
+      background-position:center right;
       display:flex;
       align-items:center;
     }
 
     .hero-inner{
-      max-width:1200px;
-      margin:auto;
-      padding:60px 24px;
+      max-width:1220px;
       width:100%;
+      margin:auto;
+      padding:45px 28px;
     }
 
-    .hero-content{
-      max-width:550px;
+    .hero-text{
+      max-width:470px;
+    }
+
+    h1,h2{
+      font-family: Georgia, 'Times New Roman', serif;
+      color:var(--blue);
+      line-height:1.08;
+    }
+
+    h1{
+      font-size:52px;
+      margin-bottom:18px;
+    }
+
+    h2{
+      font-size:32px;
+      margin-bottom:12px;
+    }
+
+    .gold-line{
+      width:52px;
+      height:3px;
+      background:var(--gold);
+      margin:0 0 22px;
+    }
+
+    .hero p{
+      font-size:17px;
+      margin-bottom:26px;
+      color:#1c2d3e;
+    }
+
+    .hero-buttons{
+      display:flex;
+      gap:16px;
+    }
+
+    .features{
+      background:var(--bg);
+      border-top:1px solid var(--line);
+      border-bottom:1px solid var(--line);
+    }
+
+    .features-inner{
+      max-width:1220px;
+      margin:auto;
+      padding:26px 28px;
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:28px;
+    }
+
+    .feature{
+      display:flex;
+      align-items:center;
+      gap:18px;
+      border-right:1px solid var(--line);
+    }
+
+    .feature:last-child{border-right:none}
+
+    .icon{
+      width:52px;
+      height:52px;
+      border-radius:50%;
+      background:#f1e8d8;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:24px;
+      color:var(--blue);
+    }
+
+    .feature h3{
+      font-size:15px;
+      text-transform:uppercase;
+      color:var(--blue);
+    }
+
+    .feature p{
+      font-size:14px;
+      color:#333;
+    }
+
+    .main-grid{
+      max-width:1220px;
+      margin:auto;
+      padding:44px 28px 36px;
+      display:grid;
+      grid-template-columns:1fr 1.15fr;
+      gap:44px;
+      align-items:start;
     }
 
     .eyebrow{
       color:var(--gold);
+      font-weight:700;
       text-transform:uppercase;
-      font-weight:bold;
-      letter-spacing:2px;
-      margin-bottom:12px;
+      letter-spacing:.08em;
+      font-size:13px;
+      margin-bottom:8px;
+    }
+
+    .about p{
+      font-size:15px;
+      margin-bottom:14px;
+    }
+
+    .about .btn-outline{
+      margin-top:8px;
+      padding:12px 24px;
       font-size:13px;
     }
 
-    h1{
-      font-size:60px;
-      line-height:1.1;
-      margin-bottom:20px;
-      font-family:Georgia, serif;
+    .projects h3{
+      color:var(--blue);
+      text-transform:uppercase;
+      font-size:15px;
+      margin-bottom:4px;
     }
 
-    .hero p{
-      font-size:18px;
-      margin-bottom:30px;
-    }
-
-    .buttons{
+    .project-top{
       display:flex;
-      gap:15px;
-      flex-wrap:wrap;
-    }
-
-    .button{
-      padding:14px 22px;
-      background:var(--gold);
-      color:white;
-      font-weight:bold;
-      border-radius:4px;
-    }
-
-    .button.secondary{
-      background:transparent;
-      border:1px solid var(--ink);
-      color:var(--ink);
-    }
-
-    /* SECTION */
-
-    section{
-      max-width:1200px;
-      margin:auto;
-      padding:80px 24px;
-    }
-
-    h2{
-      font-size:42px;
-      margin-bottom:20px;
-      font-family:Georgia, serif;
-    }
-
-    /* ABOUT */
-
-    .about{
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:50px;
+      justify-content:space-between;
       align-items:center;
+      margin-bottom:22px;
     }
 
-    .about img{
-      border-radius:6px;
+    .project-top a{
+      color:var(--gold);
+      font-weight:700;
+      font-size:13px;
+      text-transform:uppercase;
     }
 
-    /* PROJECTS */
-
-    .projects-grid{
+    .project-grid{
       display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:20px;
-      margin-top:30px;
+      grid-template-columns:repeat(4,1fr);
+      gap:14px;
     }
 
-    .project{
+    .project-card{
       background:white;
-      border:1px solid var(--line);
     }
 
-    .project img{
+    .project-card img{
+      height:135px;
       width:100%;
-      height:240px;
       object-fit:cover;
     }
 
-    .project-text{
-      padding:15px;
+    .project-card h4{
+      font-size:15px;
+      color:var(--blue);
+      margin-top:10px;
     }
 
-    .project-text h3{
-      margin-bottom:6px;
+    .project-card p{
+      font-size:13px;
+      color:#333;
     }
 
-    /* CONTACT */
+    .project-card div{
+      padding-bottom:8px;
+    }
 
     .contact{
+      max-width:1220px;
+      margin:auto;
+      padding:0 28px 0;
       display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:40px;
+      grid-template-columns:330px 1fr;
+      align-items:stretch;
     }
 
-    .contact-box{
-      background:var(--ink);
+    .contact-info{
+      background:var(--blue);
       color:white;
-      padding:35px;
+      padding:28px 34px;
+    }
+
+    .contact-info h2{
+      color:white;
+      font-size:28px;
+    }
+
+    .contact-info p{
+      font-size:14px;
+      margin-bottom:12px;
     }
 
     form{
-      background:white;
+      background:var(--bg2);
       border:1px solid var(--line);
-      padding:30px;
+      padding:26px 32px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px 22px;
     }
 
-    input,
-    textarea{
+    input,select,textarea{
       width:100%;
-      padding:14px;
-      margin-top:10px;
-      margin-bottom:18px;
-      border:1px solid #d9cfbd;
+      padding:11px;
+      border:1px solid #d5cbb9;
+      background:white;
+      font:inherit;
     }
 
     textarea{
-      min-height:140px;
+      grid-column:1/3;
+      min-height:80px;
+      resize:vertical;
     }
 
-    button{
-      background:var(--gold);
-      color:white;
+    form button{
+      grid-column:2/3;
+      justify-self:end;
       border:none;
-      padding:14px 22px;
-      font-weight:bold;
       cursor:pointer;
     }
 
     footer{
-      background:var(--ink);
+      background:var(--blue);
       color:white;
       text-align:center;
-      padding:30px;
-      margin-top:60px;
+      padding:18px;
+      font-size:14px;
     }
-
-    /* MOBILE */
 
     @media(max-width:900px){
-
-      .menu{
-        display:none;
-      }
-
-      h1{
-        font-size:42px;
-      }
-
-      .about,
+      .menu{display:none}
+      .right{font-size:14px}
+      .hero{background-position:center}
+      h1{font-size:38px}
+      .features-inner,
+      .main-grid,
       .contact,
-      .projects-grid{
+      .project-grid{
         grid-template-columns:1fr;
       }
-
+      .feature{border-right:none}
+      form{grid-template-columns:1fr}
+      textarea,form button{grid-column:1}
     }
-
   </style>
 </head>
 
 <body>
 
-  <!-- NAV -->
+<header>
+  <div class="nav">
+    <div class="logo-box">
+      <img class="logo" src="logotyp.png" alt="Färgverket Måleri">
+    </div>
 
-  <header class="topbar">
-
-    <nav class="nav">
-
-      <a href="#">
-        <img class="logo" src="logotyp.png">
-      </a>
-
-      <div class="menu">
-        <a href="#om">Om oss</a>
-        <a href="#projekt">Projekt</a>
-        <a href="#kontakt">Kontakt</a>
-      </div>
-
-      <div class="phone">
-        073 387 12 71
-      </div>
-
+    <nav class="menu">
+      <a href="#">Hem</a>
+      <a href="#om">Om oss</a>
+      <a href="#projekt">Projekt</a>
+      <a href="#tjanster">Tjänster</a>
+      <a href="#kontakt">Kontakt</a>
     </nav>
 
-  </header>
-
-  <!-- HERO -->
-
-  <section class="hero">
-
-    <div class="hero-inner">
-
-      <div class="hero-content">
-
-        <div class="eyebrow">
-          Färgverket Måleri
-        </div>
-
-        <h1>
-          Måleri med känsla för hem, färg och detaljer.
-        </h1>
-
-        <p>
-          Vi hjälper privatpersoner och företag med invändigt och utvändigt måleri.
-          Lugnt, noggrant och med ett resultat som håller över tid.
-        </p>
-
-        <div class="buttons">
-
-          <a class="button" href="#kontakt">
-            Begär offert
-          </a>
-
-          <a class="button secondary" href="#projekt">
-            Se projekt
-          </a>
-
-        </div>
-
-      </div>
-
+    <div class="right">
+      <a href="tel:0733871271">☎ 073-387 12 71</a>
+      <a class="btn" href="#kontakt">Begär offert</a>
     </div>
+  </div>
+</header>
 
-  </section>
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <h1>Måleri med känsla för kvalitet och detaljer.</h1>
+      <div class="gold-line"></div>
+      <p>
+        Färgverket Måleri erbjuder professionella måleritjänster
+        för hem och företag. Vi skapar hållbara och vackra
+        resultat – med noggrannhet i varje penseldrag.
+      </p>
+      <div class="hero-buttons">
+        <a class="btn" href="#kontakt">Begär offert</a>
+        <a class="btn btn-outline" href="#projekt">Våra projekt</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <!-- ABOUT -->
-
-  <section id="om">
-
-    <div class="about">
-
+<section class="features">
+  <div class="features-inner">
+    <div class="feature">
+      <div class="icon">♢</div>
       <div>
-
-        <div class="eyebrow">
-          Om företaget
-        </div>
-
-        <h2>
-          Lokalt måleri med varm och personlig känsla.
-        </h2>
-
-        <p>
-          Färgverket Måleri arbetar med både mindre och större projekt.
-          Vi tror på tydlig kommunikation, noggrant förarbete och ett hållbart resultat.
-        </p>
-
-        <p>
-          Vi gör det snyggt, lugnt och utan onödigt krångel.
-        </p>
-
-        <p>
-          <strong>Telefon:</strong> 073 387 12 71
-          <br>
-          <strong>E-post:</strong> fargverketmaleri@gmail.com
-        </p>
-
+        <h3>Kvalitet</h3>
+        <p>Noggrant arbete och lyhördhet i varje detalj.</p>
       </div>
+    </div>
 
+    <div class="feature">
+      <div class="icon">⌁</div>
       <div>
-        <img src="projekt-1.jpg">
+        <h3>Hållbart</h3>
+        <p>Vi använder kvalitetsfärger och hållbara metoder.</p>
       </div>
-
     </div>
 
-  </section>
-
-  <!-- PROJECTS -->
-
-  <section id="projekt">
-
-    <div class="eyebrow">
-      Projekt
+    <div class="feature">
+      <div class="icon">⌂</div>
+      <div>
+        <h3>För hem & företag</h3>
+        <p>Vi hjälper både privatpersoner och företag.</p>
+      </div>
     </div>
 
-    <h2>
-      Bilder från jobb
-    </h2>
+    <div class="feature">
+      <div class="icon">⌖</div>
+      <div>
+        <h3>Lokalt</h3>
+        <p>Verksamma i [din ort] med omnejd.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <div class="projects-grid">
+<section class="main-grid" id="om">
+  <div class="about">
+    <div class="eyebrow">Om oss</div>
+    <h2>Ett måleriföretag med fokus på kvalitet och service.</h2>
+    <p>
+      Vi brinner för att förvandla ytor och skapa miljöer som håller över tid
+      – både i känsla och kvalitet.
+    </p>
+    <p>
+      Med erfarenhet, öga för detaljer och ett genuint engagemang ser vi till
+      att varje projekt blir precis som du tänkt dig.
+    </p>
+    <a class="btn btn-outline" href="#kontakt">Läs mer om oss</a>
+  </div>
 
-      <div class="project">
-        <img src="projekt-1.jpg">
-        <div class="project-text">
-          <h3>Invändigt projekt</h3>
-          <p>Varm och lugn färgsättning.</p>
+  <div class="projects" id="projekt">
+    <div class="project-top">
+      <div>
+        <div class="eyebrow">Våra projekt</div>
+        <div class="gold-line"></div>
+      </div>
+      <a href="#projekt">Se fler projekt →</a>
+    </div>
+
+    <div class="project-grid">
+      <div class="project-card">
+        <img src="projekt-1.jpg" alt="">
+        <div>
+          <h4>Trapphus</h4>
+          <p>Noggrant måleri i klassiska miljöer.</p>
         </div>
       </div>
 
-      <div class="project">
-        <img src="projekt-2.jpg">
-        <div class="project-text">
-          <h3>Detaljarbete</h3>
-          <p>Noggrant utfört med fokus på finish.</p>
+      <div class="project-card">
+        <img src="projekt-2.jpg" alt="">
+        <div>
+          <h4>Kök</h4>
+          <p>Rätt kulörer som lyfter helheten.</p>
         </div>
       </div>
 
-      <div class="project">
-        <img src="projekt-3.jpg">
-        <div class="project-text">
-          <h3>Renovering</h3>
-          <p>Färg och helhet i balans.</p>
+      <div class="project-card">
+        <img src="projekt-3.jpg" alt="">
+        <div>
+          <h4>Vardagsrum</h4>
+          <p>Väggar, tak och detaljer med precision.</p>
         </div>
       </div>
 
+      <div class="project-card">
+        <img src="projekt-4.jpg" alt="">
+        <div>
+          <h4>Fasad</h4>
+          <p>Utomhusmåleri med hållbara färger.</p>
+        </div>
+      </div>
     </div>
+  </div>
+</section>
 
-  </section>
+<section class="contact" id="kontakt">
+  <div class="contact-info">
+    <div class="eyebrow">Kontakt</div>
+    <h2>Skicka en förfrågan</h2>
+    <p>Berätta kort vad du behöver hjälp med, så återkommer vi så snart vi kan.</p>
+    <p>☎ 073-387 12 71</p>
+    <p>✉ fargverketmaleri@gmail.com</p>
+  </div>
 
-  <!-- CONTACT -->
+  <form action="https://formsubmit.co/fargverketmaleri@gmail.com" method="POST">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_subject" value="Ny förfrågan från Färgverket Måleri">
 
-  <section id="kontakt">
+    <input type="text" name="Namn" placeholder="Namn" required>
+    <input type="tel" name="Telefon" placeholder="Telefon">
 
-    <div class="contact">
+    <input type="email" name="E-post" placeholder="E-post" required>
+    <select name="Vad gäller det?">
+      <option>Vad gäller det?</option>
+      <option>Invändigt måleri</option>
+      <option>Utvändigt måleri</option>
+      <option>Renovering</option>
+      <option>Annat</option>
+    </select>
 
-      <div class="contact-box">
+    <textarea name="Meddelande" placeholder="Skriv gärna vad du vill ha hjälp med, ungefärlig plats och när du önskar få jobbet gjort." required></textarea>
 
-        <div class="eyebrow">
-          Kontakt
-        </div>
+    <button class="btn" type="submit">Skicka förfrågan</button>
+  </form>
+</section>
 
-        <h2>
-          Skicka en förfrågan
-        </h2>
-
-        <p>
-          Berätta vad du behöver hjälp med så återkommer vi så snart vi kan.
-        </p>
-
-        <br>
-
-        <p>
-          <strong>Telefon:</strong>
-          <br>
-          073 387 12 71
-        </p>
-
-        <br>
-
-        <p>
-          <strong>E-post:</strong>
-          <br>
-          fargverketmaleri@gmail.com
-        </p>
-
-      </div>
-
-      <form
-      action="https://formsubmit.co/fargverketmaleri@gmail.com"
-      method="POST">
-
-        <input
-        type="hidden"
-        name="_captcha"
-        value="false">
-
-        <input
-        type="hidden"
-        name="_subject"
-        value="Ny förfrågan från hemsidan">
-
-        <input
-        type="text"
-        name="Namn"
-        placeholder="Namn"
-        required>
-
-        <input
-        type="email"
-        name="E-post"
-        placeholder="E-post"
-        required>
-
-        <input
-        type="tel"
-        name="Telefon"
-        placeholder="Telefonnummer">
-
-        <textarea
-        name="Meddelande"
-        placeholder="Berätta vad du vill ha hjälp med..."
-        required></textarea>
-
-        <button type="submit">
-          Skicka förfrågan
-        </button>
-
-      </form>
-
-    </div>
-
-  </section>
-
-  <footer>
-    © 2026 Färgverket Måleri
-  </footer>
+<footer>
+  © 2026 Färgverket Måleri · fargverketmaleri@gmail.com · 073-387 12 71
+</footer>
 
 </body>
 </html>
